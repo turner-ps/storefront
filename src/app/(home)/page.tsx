@@ -1,8 +1,13 @@
+import { InfoIcon } from "lucide-react";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
+
+import { ToastDemo } from "./toast-demo";
 
 export default function Home() {
   return (
@@ -22,6 +27,18 @@ export default function Home() {
         </div>
         <div>
           <Checkbox />
+        </div>
+        <div>
+          <Alert>
+            <InfoIcon />
+            <AlertTitle>I am an alert</AlertTitle>
+            <AlertDescription>
+              This is a description of the alert.
+            </AlertDescription>
+          </Alert>
+        </div>
+        <div>
+          <ToastDemo />
         </div>
       </div>
     </div>

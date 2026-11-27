@@ -50,6 +50,8 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
         "data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
         "data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
+        // modified classes
+        "rounded-lg border-black bg-white text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
         className
       )}
       {...props}
@@ -74,7 +76,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn("text-sm font-medium", className)}
+      className={cn("text-base font-semibold", className)}
       {...props}
     />
   )
@@ -87,7 +89,7 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm font-medium text-muted-foreground", className)}
       {...props}
     />
   )
@@ -95,7 +97,7 @@ function ToastDescription({
 
 function ToastAction({
   className,
-  render = <Button variant="outline" size="sm" />,
+  render = <Button variant="elevated" size="sm" />,
   ...props
 }: ToastPrimitive.Action.Props) {
   return (
@@ -120,7 +122,7 @@ function ToastClose({
       aria-label="Close toast"
       render={render}
       className={cn(
-        "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
+        "relative shrink-0 border-transparent text-foreground hover:border-black hover:bg-white after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
         className
       )}
       {...props}
@@ -130,6 +132,14 @@ function ToastClose({
       )}
     </ToastPrimitive.Close>
   )
+}
+
+const toastIconColors: Record<string, string> = {
+  success: "bg-green-300",
+  info: "bg-sky-300",
+  warning: "bg-yellow-300",
+  error: "bg-red-400",
+  loading: "bg-pink-400",
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
@@ -155,7 +165,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   if (type === "error") {
     icon = (
-      <OctagonXIcon className="text-destructive" aria-hidden="true" />
+      <OctagonXIcon aria-hidden="true" />
     )
   }
 
@@ -172,7 +182,10 @@ function ToastIcon({ type }: { type: string | undefined }) {
   return (
     <span
       data-slot="toast-icon"
-      className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+      className={cn(
+        "flex size-9 shrink-0 items-center justify-center rounded-md border border-black text-black [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5",
+        type && toastIconColors[type]
+      )}
     >
       {icon}
     </span>
