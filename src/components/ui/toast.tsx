@@ -143,40 +143,26 @@ const toastIconColors: Record<string, string> = {
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
-  let icon: React.ReactNode = null
+  let icon: React.ReactNode
 
-  if (type === "success") {
-    icon = (
-      <CircleCheckIcon aria-hidden="true" />
-    )
-  }
-
-  if (type === "info") {
-    icon = (
-      <InfoIcon aria-hidden="true" />
-    )
-  }
-
-  if (type === "warning") {
-    icon = (
-      <TriangleAlertIcon aria-hidden="true" />
-    )
-  }
-
-  if (type === "error") {
-    icon = (
-      <OctagonXIcon aria-hidden="true" />
-    )
-  }
-
-  if (type === "loading") {
-    icon = (
-      <Loader2Icon className="animate-spin" aria-hidden="true" />
-    )
-  }
-
-  if (!icon) {
-    return null
+  switch (type) {
+    case "success":
+      icon = <CircleCheckIcon aria-hidden="true" />
+      break
+    case "info":
+      icon = <InfoIcon aria-hidden="true" />
+      break
+    case "warning":
+      icon = <TriangleAlertIcon aria-hidden="true" />
+      break
+    case "error":
+      icon = <OctagonXIcon aria-hidden="true" />
+      break
+    case "loading":
+      icon = <Loader2Icon className="animate-spin" aria-hidden="true" />
+      break
+    default:
+      return null
   }
 
   return (
