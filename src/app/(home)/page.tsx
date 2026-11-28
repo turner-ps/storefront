@@ -1,13 +1,14 @@
-import { InfoIcon } from "lucide-react";
+import { InfoIcon } from 'lucide-react';
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
-import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
+import { Textarea } from '@/components/ui/textarea';
 
-import { ToastDemo } from "./toast-demo";
+import { ToastDemo } from './toast-demo';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export default function Home() {
   return (
@@ -32,13 +33,23 @@ export default function Home() {
           <Alert>
             <InfoIcon />
             <AlertTitle>I am an alert</AlertTitle>
-            <AlertDescription>
-              This is a description of the alert.
-            </AlertDescription>
+            <AlertDescription>This is a description of the alert.</AlertDescription>
           </Alert>
         </div>
         <div>
           <ToastDemo />
+        </div>
+        <div>
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="elevated" />}>Hover Me</TooltipTrigger>
+            <TooltipContent
+              side="bottom"
+              align="start"
+              sideOffset={8}
+            >
+              I am a tooltip
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </div>
